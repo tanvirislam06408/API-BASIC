@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ph tube</title>
+  <style>
+    .active {
+      background-color: red;
+      color: white;
+    }
+  </style>
+  <!-- tailwind and daisy ui -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+
+<body>
+  <header>
+    <nav class="flex justify-between w-11/12 mx-auto mt-4 border-b border-[#17171720] py-5">
+      <div class="logo w-[120px]"><img src="asset/Logo.png" alt=""></div>
+      <div class="sort">
+        <label class="input">
+          <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </g>
+          </svg>
+          <input id="input-s" type="search" required placeholder="Search" />
+        </label>
+      </div>
+      <div class="blog">
+        <button class="btn btn-active btn-error bg-red-500 text-white">sort by view</button>
+      </div>
+    </nav>
+  </header>
+  <nav id="catagory-1" class="justify-center flex gap-4 mt-4">
+    <div>
+      <button id="btn-all" onclick="loadVideos()" class="btn btn-sm">All</button>
+    </div>
+  </nav>
+  <section id="loader" class="text-center p-10 hidden">
+    <span class="loading loading-dots loading-xl "></span>
+  </section>
+  <section class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 space-y-3 mt-6" id="video-container">
+    <div class="items-center flex col-span-full flex-col p-20">
+      <img src="asset/Icon.png" alt="">
+      <h2 class="text-2xl font-bold">Oops!! Sorry, There is no content here</h2>
+    </div>
+  </section>
+  <!-- Open the modal using ID.showModal() method -->
+  <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+  <dialog id="videoD" class="modal">
+    <div class="modal-box">
+      <div id="detailsContainer">
+
+      </div>
+      <div class="modal-action">
+        <form method="dialog">
+          <!-- if there is a button in form, it will close the modal -->
+          <button class="btn">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script/index.js"></script>
+</body>
+
+</html>
